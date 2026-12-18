@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111820" />
+    <meta name="description" content="Explore a detailed 3D meeting room with four seated colleagues." />
+    <title>Meeting Room · 3D Walkthrough</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.js",
+          "three/addons/": "./assets/vendor/"
+        }
+      }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="scene-canvas" aria-label="Interactive 3D model of a meeting room"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Meeting room walkthrough home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-copy">
+            <span class="eyebrow">SELISE · OFFICE TOUR</span>
+            <span class="brand-title">Meeting room</span>
+          </span>
+        </a>
+        <div class="top-actions" aria-label="Scene options">
+          <button class="utility-button" id="btn-orbit" type="button" aria-pressed="false" title="Toggle automatic orbit (O)">
+            <span class="orbit-icon" aria-hidden="true">↻</span>
+            <span class="utility-label">Auto-orbit</span>
+          </button>
+          <button class="utility-button" id="btn-refs" type="button" aria-expanded="false" aria-controls="refs-drawer" title="Show reference photos">
+            <span class="photo-icon" aria-hidden="true">▧</span>
+            <span class="utility-label">References</span>
+          </button>
+          <button class="utility-button icon-only" id="btn-fullscreen" type="button" aria-label="Enter fullscreen (F)" title="Fullscreen (F)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro-card" aria-label="About this walkthrough">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Interactive 3D walkthrough</span>
+        <span class="intro-divider" aria-hidden="true"></span>
+        <span class="intro-hint">Drag to look around · scroll to zoom</span>
+      </section>
+
+      <aside class="refs-drawer" id="refs-drawer" aria-label="Reference photos" hidden>
+        <div class="drawer-heading">
+          <div>
+            <span class="eyebrow">SOURCE IMAGES</span>
+            <h2>Reference photos</h2>
+          </div>
+          <button class="close-button" id="btn-close-refs" type="button" aria-label="Close reference photos">×</button>
+        </div>
+        <div class="reference-grid">
+          <figure>
+            <img src="./assets/room_ref.jpg" alt="Reference photo of the meeting room" />
+            <figcaption>Meeting room</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/portrait_ref.jpg" alt="Portrait reference for the seated main character" />
+            <figcaption>Portrait</figcaption>
+          </figure>
+        </div>
+      </aside>
+
+      <div class="scene-caption" aria-live="polite">
+        <span class="caption-kicker">CURRENT VIEW</span>
+        <strong id="current-view">Photo Angle</strong>
+      </div>
+
+      <nav class="view-dock" aria-label="Camera views">
+        <span class="dock-label">Explore views</span>
+        <div class="preset-bar" id="preset-bar"></div>
+      </nav>
+
+      <div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite">
+        <div class="loader-orbit" aria-hidden="true"><span></span></div>
+        <strong id="loading-title">Preparing the room</strong>
+        <span id="loading-detail">Setting up the 3D walkthrough…</span>
+      </div>
+      <div class="error-toast" id="error-toast" role="alert" hidden></div>
+    </main>
+  </body>
+</html>

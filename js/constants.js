@@ -1,0 +1,207 @@
+/**
+ * Shared metric constants, layout coordinates, color palette, and camera presets
+ * for the 3D Meeting Room scene (metres, Y-up).
+ */
+
+export const ROOM = {
+  width: 7.4,
+  depth: 5.2,
+  height: 2.7,
+  halfW: 3.7,
+  halfD: 2.6,
+};
+
+export const LAYOUT = {
+  table: {
+    x: 0.30,
+    y: 0,
+    z: -1.00,
+    length: 3.30,
+    depth: 1.04,
+    topY: 0.75,
+    apronY: 0.70,
+    thickness: 0.05,
+  },
+  chairSeatY: 0.46,
+  leftSeatsX: [-0.95, 0.15, 1.25],
+  leftSeatsZ: -1.80,
+  rightSeatsX: [-0.55, 0.45, 1.45],
+  rightSeatsZ: -0.20,
+  laptops: [
+    { x: -1.14, y: 0.75, z: -1.28, yaw: 0.12 },
+    { x: -0.68, y: 0.75, z: -1.28, yaw: -0.14 },
+  ],
+  roundTable: {
+    x: 1.70,
+    y: 0,
+    z: 1.42,
+    radius: 0.62,
+    topY: 0.78,
+  },
+  sideTable: {
+    x: 2.85,
+    y: 0,
+    z: 0.85,
+    radius: 0.34,
+    topY: 0.68,
+  },
+  door: {
+    x: -3.7,
+    zMin: 0.05,
+    zMax: 1.05,
+    zCenter: 0.55,
+    width: 1.0,
+    height: 2.18,
+    corridorDepth: 0.7,
+  },
+  plaque: {
+    x: -3.68,
+    y: 1.52,
+    z: 1.35,
+    width: 0.42,
+    height: 0.14,
+  },
+  poster: {
+    x: 1.65,
+    y: 1.48,
+    z: 2.58,
+    width: 2.90,
+    height: 1.65,
+  },
+  leftBlind: {
+    xMin: -1.65,
+    xMax: -0.65,
+    xCenter: -1.15,
+    width: 1.0,
+    yMin: 0.35,
+    yMax: 2.05,
+    z: -2.57,
+  },
+  leftAC: {
+    x: -1.15,
+    y: 2.28,
+    z: -2.47,
+    width: 0.96,
+    height: 0.28,
+    depth: 0.22,
+  },
+  plants: [
+    { x: -3.15, y: 0, z: -2.15, scale: 1.05, kind: 'corner' },
+    { x: -2.85, y: 0, z: 2.05, scale: 0.95, kind: 'foreground' },
+    { x: 3.15, y: 0, z: 2.05, scale: 0.88, kind: 'window' },
+  ],
+};
+
+export const COLORS = {
+  wallMatte: 0xd8dce0,
+  wallAccentWood: 0x3b281c,
+  floorTile: 0xeef1f4,
+  ceilingWhite: 0xf4f6f8,
+  ceilingGrid: 0x1e2226,
+  mullionBlack: 0x1a1d21,
+  blindWhite: 0xf2f3f0,
+  oakLight: 0xc29363,
+  oakWarm: 0xb07f4f,
+  tableLegWhite: 0xf0f2f5,
+  chairBlack: 0x1d2024,
+  chrome: 0xd0d5dc,
+  laptopRosePink: 0xe4a0b2,
+  laptopKeyboard: 0x26292e,
+  shellChairGrey: 0xdadfe4,
+  plaqueCharcoal: 0x25282c,
+  acWhite: 0xf5f6f7,
+  potTerracotta: 0x6f5b4d,
+  foliageGreen: 0x2e5a36,
+  foliageLight: 0x457b4a,
+  warmLight: 0xffe4be,
+  coolDusk: 0x5c7aa6,
+  duskSkyTop: 0x1b2740,
+  duskSkyHorizon: 0x63769a,
+};
+
+export const CAMERA_PRESETS = [
+  {
+    id: 'photo',
+    label: 'Photo Angle',
+    pos: [-3.42, 1.66, 0.48],
+    target: [1.15, 1.05, -0.45],
+    fov: 62,
+    mobile: {
+      pos: [-3.54, 1.66, 1.28],
+      target: [0.65, 1.05, -0.10],
+      fov: 112,
+    },
+  },
+  {
+    id: 'entrance',
+    label: 'Entrance Door',
+    pos: [-0.95, 1.48, 0.92],
+    target: [-3.68, 1.28, 0.85],
+    fov: 54,
+    mobile: {
+      pos: [0.35, 1.46, 0.82],
+      target: [-3.68, 1.24, 0.80],
+      fov: 72,
+    },
+  },
+  {
+    id: 'window',
+    label: 'Window Side',
+    pos: [3.15, 1.52, 0.65],
+    target: [-0.55, 1.05, -1.05],
+    fov: 58,
+    mobile: {
+      pos: [3.38, 1.56, 1.35],
+      target: [-0.55, 1.06, -0.95],
+      fov: 96,
+    },
+  },
+  {
+    id: 'side',
+    label: 'Side',
+    pos: [0.35, 1.45, 2.25],
+    target: [0.10, 1.05, -1.15],
+    fov: 56,
+    mobile: {
+      pos: [0.25, 1.50, 2.40],
+      target: [0.10, 1.05, -1.15],
+      fov: 94,
+    },
+  },
+  {
+    id: 'rear',
+    label: 'Rear',
+    pos: [3.25, 1.62, -1.85],
+    target: [-0.85, 1.05, 0.25],
+    fov: 60,
+    mobile: {
+      pos: [3.42, 1.64, -2.18],
+      target: [-0.75, 1.05, 0.25],
+      fov: 98,
+    },
+  },
+  {
+    id: 'people',
+    label: 'People',
+    pos: [-2.75, 1.44, -0.28],
+    target: [0.05, 1.12, -1.04],
+    fov: 52,
+    mobile: {
+      pos: [-3.34, 1.48, -0.18],
+      target: [0.05, 1.12, -1.06],
+      fov: 88,
+    },
+  },
+  {
+    id: 'top',
+    label: 'Top',
+    pos: [0.0, 6.8, 0.01],
+    target: [0.0, 0.0, 0.0],
+    fov: 52,
+    mobile: {
+      pos: [-0.01, 11.4, 0.0],
+      target: [0.0, 0.0, 0.0],
+      fov: 56,
+    },
+  },
+];
